@@ -1,0 +1,12 @@
+{# Assume the variable is passed as `item` from the loop #}
+<article class="card">
+  {# Access front matter variables via item.data.KEY and use Eleventy's url filter #}
+  {% if item.data.image %}
+    <img src="{{ item.data.image | url }}" alt="{{ item.data.title }}">
+  {% endif %}
+  <div class="card-body">
+    <h3><a href="{{ item.url | url }}">{{ item.data.title }}</a></h3>
+    {% if item.data.excerpt %}<p class="excerpt">{{ item.data.excerpt }}</p>{% endif %}
+    <a class="read-more" href="{{ item.url | url }}">Read more →</a>
+  </div>
+</article>

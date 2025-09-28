@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  {# Eleventy's `page.url` or `page.fileSlug` is typically used for a title, along with global `site.title` #}
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {# Eleventy's `url` filter handles relative/absolute paths correctly based on site settings #}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/responsive.css' | url }}">
+</head>
+<body id="top">
+  {# Use Nunjucks `include` syntax and standard Eleventy pathing #}
+  {% include "header.njk" %}
+
+  <main class="container main">
+    {# Eleventy's content variable is simply `content` #}
+    {{ content | safe }}
+  </main>
+
+  {% include "footer.njk" %}
+  <script src="{{ '/assets/js/main.js' | url }}"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+---
+layout: base.njk
+---
+
+<article class="single-post">
+  <h1>{{ title }}</h1>
+  {# Use the custom date filter for formatting #}
+  <p class="meta">{{ date | postDate }}</p>
+
+  {% if image %}
+    {# Front matter variables are accessible directly, use `url` filter #}
+    <img src="{{ image | url }}" alt="" style="width:100%;max-height:360px;object-fit:cover;margin-bottom:12px;">
+  {% endif %}
+
+  <div class="content">
+    {{ content | safe }}
+  </div>
+</article>
+
+{# Eleventy's `page.url` or `url` is used for navigation #}
+<nav class="post-nav">
+  {# `pagination.href.previous` is typically used for collection navigation #}
+  {% if collections.posts.length > 0 %}
+    {% set postIndex = collections.posts | getCollectionIndex(page.url) %}
+    {% set prevPost = collections.posts | getCollectionItem(postIndex - 1) %}
+    {% set nextPost = collections.posts | getCollectionItem(postIndex + 1) %}
+    
+    {% if prevPost %}
+      <a href="{{ prevPost.url | url }}">&larr; Previous</a>
+    {% endif %}
+    {% if nextPost %}
+      <a href="{{ nextPost.url | url }}">Next &rarr;</a>
+    {% endif %}
+  {% endif %}
+</nav>
+
+<a href="#top" class="back-to-top">Back to top ↑</a>

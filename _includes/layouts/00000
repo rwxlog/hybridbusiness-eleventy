@@ -1,0 +1,187 @@
+I am now transferring another jekyll site to eleventy-nunjucks. convert the files exactly, add collections and give necessary eleventy.js with needed filters.
+
+1. jekyll default.html convert to eleventy-nunjucks base.njk
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
+</head>
+<body id="top">
+  {% include header.html %}
+
+  <main class="container main">
+    {{ content }}
+  </main>
+
+  {% include footer.html %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>
+
+2. jekyll home.html convert to eleventy-nunjucks home.njk
+---
+layout: default
+---
+
+<!-- My Courses -->
+<section class="home-section">
+  <div class="section-head">
+    <h2>My Courses</h2>
+    <a class="view-all" href="{{ '/courses' | relative_url }}">View all →</a>
+  </div>
+  <div class="card-grid">
+    {% assign courses = site.courses | sort: 'date' | slice: 0,3 %}
+    {% for course in courses %}
+      {% include small-card.html item=course %}
+    {% endfor %}
+  </div>
+</section>
+
+<!-- My Services -->
+<section class="home-section">
+  <div class="section-head">
+    <h2>My Services</h2>
+    <a class="view-all" href="{{ '/services' | relative_url }}">View all →</a>
+  </div>
+  <div class="card-grid">
+    {% assign services = site.services | sort: 'date' | slice: 0,3 %}
+    {% for service in services %}
+      {% include small-card.html item=service %}
+    {% endfor %}
+  </div>
+</section>
+
+<!-- My Posts -->
+<section class="home-section">
+  <div class="section-head">
+    <h2>My Posts</h2>
+    <a class="view-all" href="{{ '/posts' | relative_url }}">View all →</a>
+  </div>
+  <div class="card-grid">
+    {% assign posts = site.posts | slice: 0,3 %}
+    {% for post in posts %}
+      <article class="card">
+        {% if post.image %}
+          <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
+        {% endif %}
+        <div class="card-body">
+          <h3>{{ post.title }}</h3>
+          <p class="meta">{{ post.date | date: "%b %-d, %Y" }}</p>
+          {% if post.excerpt %}
+            <p class="excerpt">{{ post.excerpt }}</p>
+          {% endif %}
+          <a class="read-more" href="{{ post.url | relative_url }}">Read more →</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+3. jekyll list.html convert to eleventy-nunjucks list.njk
+---
+layout: default
+---
+
+<h1>{{ page.title }}</h1>
+<div class="card-grid">
+  {% if page.title contains "Courses" %}
+    {% assign items = site.courses %}
+  {% elsif page.title contains "Services" %}
+    {% assign items = site.services %}
+  {% elsif page.title contains "Posts" %}
+    {% assign items = site.posts %}
+  {% endif %}
+
+  {% for item in items %}
+	  {% include small-card.html item=item %}
+  {% endfor %}
+</div>
+
+4. jekyll page.html convert to eleventy-nunjucks page.njk
+---
+layout: default
+---
+
+<main class="container main single-post">
+  <article>
+    <h1>{{ page.title }}</h1>
+    <div class="content">
+      {{ content }}
+    </div>
+    <p><a href="#top" class="back-to-top">Back to top</a></p>
+  </article>
+</main>
+
+5. jekyll post.html convert to eleventy-nunjucks post.njk
+---
+layout: default
+---
+
+<article class="single-post">
+  <h1>{{ page.title }}</h1>
+  <p class="meta">{{ page.date | date: "%b %-d, %Y" }}</p>
+
+  {% if page.image %}
+    <img src="{{ page.image | relative_url }}" alt="" style="width:100%;max-height:360px;object-fit:cover;margin-bottom:12px;">
+  {% endif %}
+
+  <div class="content">
+    {{ content }}
+  </div>
+</article>
+
+<nav class="post-nav">
+  {% if page.previous.url %}
+    <a href="{{ page.previous.url | relative_url }}">&larr; Previous</a>
+  {% endif %}
+  {% if page.next.url %}
+    <a href="{{ page.next.url | relative_url }}">Next &rarr;</a>
+  {% endif %}
+</nav>
+
+<a href="#top" class="back-to-top">Back to top ↑</a>
+
+6. jekyll footer.html convert to eleventy-nunjucks footer.njk
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {{ site.time | date: '%Y' }} Hybrid Business. All rights reserved.</p>
+  </div>
+</footer>
+
+7. jekyll header.html convert to eleventy-nunjucks header.njk
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- Site title / logo -->
+    <a class="brand" href="{{ '/' | relative_url }}">Hybrid Business</a>
+    <!-- Navigation -->
+    <nav class="nav">
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-list">
+        <li><a href="{{ '/' | relative_url }}">Home</a></li>
+        <li><a href="{{ '/courses' | relative_url }}">Courses</a></li>
+        <li><a href="{{ '/services' | relative_url }}">Services</a></li>
+        <li><a href="{{ '/posts' | relative_url }}">Posts</a></li>
+        <li><a href="{{ '/contact' | relative_url }}">Contact</a></li>
+        <li><a href="{{ '/about' | relative_url }}">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+9. jekyll small-card.html convert to eleventy-nunjucks small-card.njk
+<article class="card">
+  {% if include.item.image %}
+    <img src="{{ include.item.image | relative_url }}" alt="{{ include.item.title }}">
+  {% endif %}
+  <div class="card-body">
+    <h3><a href="{{ include.item.url | relative_url }}">{{ include.item.title }}</a></h3>
+    {% if include.item.excerpt %}<p class="excerpt">{{ include.item.excerpt }}</p>{% endif %}
+    <a class="read-more" href="{{ item.url | relative_url }}">Read more →</a>
+  </div>
+</article>
+
+

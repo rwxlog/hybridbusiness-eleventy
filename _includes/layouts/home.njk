@@ -1,0 +1,62 @@
+---
+layout: base.njk
+title: Home
+permalink: /
+---
+
+<section class="home-section">
+  <div class="section-head">
+    <h2>My Courses</h2>
+    <a class="view-all" href="{{ '/courses' | url }}">View all →</a>
+  </div>
+  <div class="card-grid">
+    {# Access the custom collections and slice the array #}
+    {% set courses = collections.courses | reverse | slice(0, 3) %}
+    {% for course in courses %}
+      {# Pass the item to the include template using Eleventy's `item` variable name #}
+      {% set item = course %}
+      {% include "small-card.njk" %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-head">
+    <h2>My Services</h2>
+    <a class="view-all" href="{{ '/services' | url }}">View all →</a>
+  </div>
+  <div class="card-grid">
+    {% set services = collections.services | reverse | slice(0, 3) %}
+    {% for service in services %}
+      {% set item = service %}
+      {% include "small-card.njk" %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-head">
+    <h2>My Posts</h2>
+    <a class="view-all" href="{{ '/posts' | url }}">View all →</a>
+  </div>
+  <div class="card-grid">
+    {% set posts = collections.posts | slice(0, 3) %}
+    {% for post in posts %}
+      <article class="card">
+        {% if post.data.image %}
+          {# Use post.data.image for front matter variables #}
+          <img src="{{ post.data.image | url }}" alt="{{ post.data.title }}">
+        {% endif %}
+        <div class="card-body">
+          <h3>{{ post.data.title }}</h3>
+          {# Custom date filter needed for formatting, see eleventy.js #}
+          <p class="meta">{{ post.date | postDate }}</p>
+          {% if post.data.excerpt %}
+            <p class="excerpt">{{ post.data.excerpt }}</p>
+          {% endif %}
+          <a class="read-more" href="{{ post.url | url }}">Read more →</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+layout: base.njk
+---
+
+{# `title` is the variable for `page.title` in Jekyll's front matter #}
+<h1>{{ title }}</h1>
+<div class="card-grid">
+  {# Use Nunjucks 'if' logic to select the correct collection #}
+  {% if title | includes("Courses") %}
+    {% set items = collections.courses | reverse %}
+  {% elif title | includes("Services") %}
+    {% set items = collections.services | reverse %}
+  {% elif title | includes("Posts") %}
+    {% set items = collections.posts %}
+  {% endif %}
+
+  {% for item in items %}
+    {# Set `item` for the included template #}
+    {% include "small-card.njk" %}
+  {% endfor %}
+</div>
